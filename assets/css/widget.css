@@ -1,0 +1,602 @@
+.sales-progress-widget {
+    padding: 12px 16px;
+    background: #ffffff;
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    border: 1px transparent;
+    margin: 4px 0;
+}
+
+.sales-progress-widget__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #525c69;
+}
+
+.sales-progress-widget__icon {
+    margin-right: 8px;
+    color: #2fc6f6;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.sales-progress-widget__title {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333333;
+}
+
+/* Компактные блоки личного результата и примерной зарплаты */
+.sales-progress-widget__summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sales-progress-widget__summary-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.sales-progress-widget__summary-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sales-progress-widget__summary-item--result {
+    background: #f0f9ff;
+    border-color: #0ea5e9;
+}
+
+.sales-progress-widget__summary-item--salary {
+    background: #f0fdf4;
+    border-color: #10b981;
+}
+
+.sales-progress-widget__summary-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.sales-progress-widget__summary-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+.sales-progress-widget__summary-item--result .sales-progress-widget__summary-value {
+    color: #0369a1;
+}
+
+.sales-progress-widget__summary-item--salary .sales-progress-widget__summary-value {
+    color: #059669;
+}
+
+/* Стили для кнопки показа/скрытия зарплаты */
+.sales-progress-widget__eye-toggle {
+    background: none;
+    border: none;
+    padding: 2px;
+    margin-left: 4px;
+    cursor: pointer;
+    color: #64748b;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.sales-progress-widget__eye-toggle:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #334155;
+}
+
+.sales-progress-widget__eye-toggle.visible {
+    color: #059669;
+}
+
+.sales-progress-widget__eye-icon {
+    width: 12px;
+    height: 12px;
+    transition: all 0.2s ease;
+}
+
+/* Показ/скрытие иконок глаза */
+.sales-progress-widget__eye-toggle[data-visible="false"] .eye-closed {
+    display: none;
+}
+
+.sales-progress-widget__eye-toggle[data-visible="true"] .eye-open {
+    display: none;
+}
+
+/* Эффект размытия для скрытой зарплаты */
+.sales-progress-widget__salary-value.salary-hidden {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+    user-select: none;
+    pointer-events: none;
+}
+
+.sales-progress-widget__salary-value {
+    transition: filter 0.3s ease;
+}
+
+.sales-progress-widget__progress-item {
+    margin-bottom: 16px;
+}
+
+.sales-progress-widget__progress-item:last-child {
+    margin-bottom: 0;
+}
+
+.sales-progress-widget__progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #525c69;
+}
+
+.sales-progress-widget__progress-value {
+    font-weight: 600;
+    color: #333333;
+    font-size: 13px;
+}
+
+.sales-progress-widget__progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #f4f6f8;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #e6e8ea;
+}
+
+.sales-progress-widget__progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    position: relative;
+    transition: width 0.4s ease;
+    min-width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+}
+
+.sales-progress-widget__progress-fill--personal {
+    background: linear-gradient(90deg, #2fc6f6 0%, #55d8fe 100%);
+    box-shadow: 0 1px 3px rgba(47, 198, 246, 0.2);
+}
+
+.sales-progress-widget__progress-fill--company {
+    background: linear-gradient(90deg, #f7931e 0%, #ffb347 100%);
+    box-shadow: 0 1px 3px rgba(247, 147, 30, 0.2);
+}
+
+/* Динамические цвета в зависимости от процента выполнения (в стиле Битрикс24) */
+.sales-progress-widget__progress-fill--low {
+    background: linear-gradient(90deg, #ff5752 0%, #ff8a80 100%);
+    box-shadow: 0 1px 3px rgba(255, 87, 82, 0.2);
+}
+
+.sales-progress-widget__progress-fill--medium {
+    background: linear-gradient(90deg, #ffa900 0%, #ffcc33 100%);
+    box-shadow: 0 1px 3px rgba(255, 169, 0, 0.2);
+}
+
+.sales-progress-widget__progress-fill--high {
+    background: linear-gradient(90deg, #2fc6f6 0%, #55d8fe 100%);
+    box-shadow: 0 1px 3px rgba(47, 198, 246, 0.2);
+}
+
+.sales-progress-widget__progress-fill--excellent {
+    background: linear-gradient(90deg, #47d560 0%, #7ee68a 100%);
+    box-shadow: 0 1px 3px rgba(71, 213, 96, 0.2);
+}
+
+.sales-progress-widget__progress-percent {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.sales-progress-widget-section {
+    border-top: 1px solid #e6e8ea;
+    z-index: 9999;
+    position: relative;
+}
+
+.sales-progress-widget-section:first-child {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Адаптация под темную тему */
+body.bx-theme-dark .sales-progress-widget {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+body.bx-theme-dark .sales-progress-widget__title {
+    color: #f7fafc;
+}
+
+body.bx-theme-dark .sales-progress-widget__progress-label {
+    color: #cbd5e0;
+}
+
+body.bx-theme-dark .sales-progress-widget__progress-value {
+    color: #f7fafc;
+}
+
+body.bx-theme-dark .sales-progress-widget__progress-bar {
+    background-color: #4a5568;
+    border-color: #718096;
+}
+
+/* Темная тема для компактных блоков */
+body.bx-theme-dark .sales-progress-widget__summary-item {
+    background: #374151;
+    border-color: #4b5563;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-item--result {
+    background: #164e63;
+    border-color: #0891b2;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-item--salary {
+    background: #064e3b;
+    border-color: #059669;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-label {
+    color: #9ca3af;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-value {
+    color: #f3f4f6;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-item--result .sales-progress-widget__summary-value {
+    color: #38bdf8;
+}
+
+body.bx-theme-dark .sales-progress-widget__summary-item--salary .sales-progress-widget__summary-value {
+    color: #34d399;
+}
+
+/* Темная тема для кнопки глазика */
+body.bx-theme-dark .sales-progress-widget__eye-toggle {
+    color: #9ca3af;
+}
+
+body.bx-theme-dark .sales-progress-widget__eye-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f3f4f6;
+}
+
+body.bx-theme-dark .sales-progress-widget__eye-toggle.visible {
+    color: #34d399;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .sales-progress-widget {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sales-progress-widget__progress-label {
+        font-size: 11px;
+    }
+
+    .sales-progress-widget__title {
+        font-size: 13px;
+    }
+
+    .sales-progress-widget__progress-bar {
+        height: 18px;
+    }
+
+    .sales-progress-widget__progress-percent {
+        font-size: 9px;
+    }
+
+    /* Мобильная адаптация для компактных блоков */
+    .sales-progress-widget__summary-row {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .sales-progress-widget__summary-item {
+        padding: 6px 8px;
+    }
+
+    .sales-progress-widget__summary-label {
+        font-size: 9px;
+        margin-bottom: 1px;
+    }
+
+    .sales-progress-widget__summary-value {
+        font-size: 12px;
+    }
+
+    /* Мобильная адаптация для кнопки глазика */
+    .sales-progress-widget__eye-toggle {
+        padding: 1px;
+        margin-left: 2px;
+    }
+
+    .sales-progress-widget__eye-icon {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Стили для административного виджета */
+.sales-progress-widget--admin {
+    /* Убрали ограничение по высоте */
+}
+
+.sales-progress-widget__users-list {
+    margin-top: 12px;
+    /* Убрали max-height и скроллинг */
+}
+
+.sales-progress-widget__user-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sales-progress-widget__user-item:last-child {
+    border-bottom: none;
+}
+
+.sales-progress-widget__user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.sales-progress-widget__user-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.sales-progress-widget__user-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0369a1;
+}
+
+.sales-progress-widget__progress-bar--small {
+    height: 16px;
+    margin-top: 4px;
+}
+
+.sales-progress-widget__progress-bar--small .sales-progress-widget__progress-percent {
+    font-size: 10px;
+}
+
+.sales-progress-widget__no-users {
+    padding: 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Темная тема для административного виджета */
+body.bx-theme-dark .sales-progress-widget__user-item {
+    border-bottom-color: #4b5563;
+}
+
+body.bx-theme-dark .sales-progress-widget__user-name {
+    color: #e5e7eb;
+}
+
+body.bx-theme-dark .sales-progress-widget__user-value {
+    color: #38bdf8;
+}
+
+body.bx-theme-dark .sales-progress-widget__no-users {
+    color: #9ca3af;
+}
+
+/* Скроллбар для списка пользователей */
+.sales-progress-widget__users-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sales-progress-widget__users-list::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 2px;
+}
+
+.sales-progress-widget__users-list::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 2px;
+}
+
+.sales-progress-widget__users-list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+body.bx-theme-dark .sales-progress-widget__users-list::-webkit-scrollbar-track {
+    background: #374151;
+}
+
+body.bx-theme-dark .sales-progress-widget__users-list::-webkit-scrollbar-thumb {
+    background: #6b7280;
+}
+
+body.bx-theme-dark .sales-progress-widget__users-list::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Стили для селектора эмодзи */
+.sales-progress-widget__user-name-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sales-progress-widget__emoji-selector {
+    position: relative;
+    display: inline-flex;
+}
+
+.sales-progress-widget__emoji-button {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    height: 22px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.sales-progress-widget__emoji-button:hover {
+    background: #e2e8f0;
+    border-color: #cbd5e0;
+    transform: scale(1.05);
+}
+
+.sales-progress-widget__emoji-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 999999;
+    white-space: nowrap;
+}
+
+.sales-progress-widget__emoji-dropdown.open {
+    display: flex;
+}
+
+.sales-progress-widget__emoji-option {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sales-progress-widget__emoji-option:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e0;
+    transform: scale(1.1);
+}
+
+/* Fullscreen emoji overlay */
+.sales-progress-emoji-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+    pointer-events: none;
+}
+
+.sales-progress-emoji-fullscreen.visible {
+    opacity: 1;
+}
+
+.sales-progress-emoji-fullscreen__emoji {
+    font-size: 20vw;
+    line-height: 1;
+    animation: emojiPulse 0.5s ease-out;
+}
+
+@keyframes emojiPulse {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Темная тема для селектора эмодзи */
+body.bx-theme-dark .sales-progress-widget__emoji-button {
+    background: #374151;
+    border-color: #4b5563;
+}
+
+body.bx-theme-dark .sales-progress-widget__emoji-button:hover {
+    background: #4b5563;
+    border-color: #6b7280;
+}
+
+body.bx-theme-dark .sales-progress-widget__emoji-dropdown {
+    background: #1f2937;
+    border-color: #4b5563;
+}
+
+body.bx-theme-dark .sales-progress-widget__emoji-option:hover {
+    background: #374151;
+    border-color: #6b7280;
+}

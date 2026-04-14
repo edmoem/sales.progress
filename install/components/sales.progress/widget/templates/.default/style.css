@@ -1,0 +1,46 @@
+.sales-progress-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    padding: 16px;
+    color: white;
+    margin: 8px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.sales-progress-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.sales-progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.sales-progress-bar {
+    background: rgba(255,255,255,0.2);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.sales-progress-fill {
+    height: 100%;
+    background: rgba(255,255,255,0.9);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.sales-progress-percent {
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+}

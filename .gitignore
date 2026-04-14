@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+._*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# Bitrix cache
+ajax/
+*.cache
+
+# Logs
+*.log
+
+# Env
+.env
+.env.local

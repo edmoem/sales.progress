@@ -1,0 +1,182 @@
+/* Стили для виджета прогресса продаж (шаблонная версия) */
+
+.sales-progress-widget-template {
+    background: #fff;
+    border: 1px solid #e8e9ec;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 16px;
+    margin: 16px 0;
+    max-width: 420px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.spw-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.spw-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e3338;
+}
+
+.spw-refresh {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    color: #828b95;
+    transition: color 0.2s, transform 0.2s;
+    line-height: 1;
+}
+
+.spw-refresh:hover {
+    color: #2066b0;
+    transform: rotate(180deg);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spw-content {
+    margin-bottom: 12px;
+}
+
+.spw-item {
+    margin-bottom: 20px;
+}
+
+.spw-item:last-child {
+    margin-bottom: 0;
+}
+
+.spw-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.spw-item-label {
+    font-size: 14px;
+    color: #525c69;
+    font-weight: 500;
+}
+
+.spw-item-value {
+    font-size: 13px;
+    color: #828b95;
+}
+
+.spw-progress {
+    position: relative;
+}
+
+.spw-progress-bar {
+    height: 28px;
+    background: #f5f7fa;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+}
+
+.spw-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #81c784);
+    border-radius: 14px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-width: 40px;
+}
+
+.spw-progress-fill.personal {
+    background: linear-gradient(90deg, #4caf50, #81c784);
+}
+
+.spw-progress-fill.company {
+    background: linear-gradient(90deg, #2196f3, #64b5f6);
+}
+
+.spw-progress-fill.complete {
+    background: linear-gradient(90deg, #4caf50, #66bb6a);
+}
+
+.spw-progress-text {
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.spw-footer {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.spw-update-time {
+    font-size: 11px;
+    color: #a8b2bd;
+}
+
+/* Адаптация под темную тему Битрикс24 */
+.bitrix24-dark-theme .sales-progress-widget-template {
+    background: #2b2d33;
+    border-color: #3d3f47;
+}
+
+.bitrix24-dark-theme .spw-header {
+    border-bottom-color: #3d3f47;
+}
+
+.bitrix24-dark-theme .spw-title {
+    color: #fff;
+}
+
+.bitrix24-dark-theme .spw-item-label {
+    color: #a8adb4;
+}
+
+.bitrix24-dark-theme .spw-item-value {
+    color: #72777f;
+}
+
+.bitrix24-dark-theme .spw-progress-bar {
+    background: #1e1f25;
+}
+
+.bitrix24-dark-theme .spw-footer {
+    border-top-color: #3d3f47;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 480px) {
+    .sales-progress-widget-template {
+        max-width: 100%;
+        margin: 10px;
+    }
+
+    .spw-title {
+        font-size: 14px;
+    }
+
+    .spw-item-label {
+        font-size: 13px;
+    }
+
+    .spw-item-value {
+        font-size: 12px;
+    }
+}
